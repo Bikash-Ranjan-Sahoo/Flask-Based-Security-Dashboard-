@@ -1,0 +1,611 @@
+[
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-15 22:59:58",
+    "result": {
+      "total": 1,
+      "strong": 1,
+      "medium": 0,
+      "weak": 0,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "LOW",
+      "results": [
+        {
+          "masked": "S*******9",
+          "length": 9,
+          "strength": "STRONG",
+          "score": 6,
+          "entropy": 59.0,
+          "reused": false,
+          "issues": []
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-15 23:44:57",
+    "result": {
+      "total": 3,
+      "strong": 0,
+      "medium": 1,
+      "weak": 1,
+      "critical": 1,
+      "reused": 0,
+      "overall_risk": "CRITICAL",
+      "results": [
+        {
+          "masked": "s*********a",
+          "length": 11,
+          "strength": "WEAK",
+          "score": 2,
+          "entropy": 51.7,
+          "reused": false,
+          "issues": [
+            "No uppercase letters",
+            "No digits",
+            "No special characters"
+          ]
+        },
+        {
+          "masked": "b********9",
+          "length": 10,
+          "strength": "MEDIUM",
+          "score": 5,
+          "entropy": 60.9,
+          "reused": false,
+          "issues": [
+            "No uppercase letters"
+          ]
+        },
+        {
+          "masked": "g*****e",
+          "length": 7,
+          "strength": "CRITICAL",
+          "score": 1,
+          "entropy": 32.9,
+          "reused": false,
+          "issues": [
+            "Too short (< 8 chars)",
+            "No uppercase letters",
+            "No digits",
+            "No special characters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-15 23:46:12",
+    "result": {
+      "total": 1,
+      "strong": 0,
+      "medium": 0,
+      "weak": 1,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "HIGH",
+      "results": [
+        {
+          "masked": "a************e",
+          "length": 14,
+          "strength": "WEAK",
+          "score": 3,
+          "entropy": 65.8,
+          "reused": false,
+          "issues": [
+            "No uppercase letters",
+            "No digits",
+            "No special characters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Log Intrusion AI",
+    "timestamp": "2026-03-17 16:42:48",
+    "result": {
+      "total_lines": 82,
+      "total_threats": 2,
+      "risk_score": 30,
+      "risk_level": "MEDIUM",
+      "threat_breakdown": {
+        "SQL Injection": 2
+      },
+      "brute_force_ips": {},
+      "top_offending_ips": {
+        "Unknown": 2
+      },
+      "threats": [
+        {
+          "line_no": 35,
+          "threat_type": "SQL Injection",
+          "severity": "CRITICAL",
+          "ip": "Unknown",
+          "timestamp": "2024-08-03T07:28:44",
+          "snippet": "[1050:2F5C][2024-08-03T07:28:44]i358: Pausing automatic updates."
+        },
+        {
+          "line_no": 36,
+          "threat_type": "SQL Injection",
+          "severity": "CRITICAL",
+          "ip": "Unknown",
+          "timestamp": "2024-08-03T07:28:44",
+          "snippet": "[1050:2F5C][2024-08-03T07:28:44]i359: Paused automatic updates."
+        }
+      ],
+      "summary": "Critical threats: SQL Injection. Total suspicious events: 2."
+    }
+  },
+  {
+    "module": "Log Intrusion AI",
+    "timestamp": "2026-03-17 16:43:47",
+    "result": {
+      "total_lines": 82,
+      "total_threats": 2,
+      "risk_score": 30,
+      "risk_level": "MEDIUM",
+      "threat_breakdown": {
+        "SQL Injection": 2
+      },
+      "brute_force_ips": {},
+      "top_offending_ips": {
+        "Unknown": 2
+      },
+      "threats": [
+        {
+          "line_no": 35,
+          "threat_type": "SQL Injection",
+          "severity": "CRITICAL",
+          "ip": "Unknown",
+          "timestamp": "2024-08-03T07:28:44",
+          "snippet": "[1050:2F5C][2024-08-03T07:28:44]i358: Pausing automatic updates."
+        },
+        {
+          "line_no": 36,
+          "threat_type": "SQL Injection",
+          "severity": "CRITICAL",
+          "ip": "Unknown",
+          "timestamp": "2024-08-03T07:28:44",
+          "snippet": "[1050:2F5C][2024-08-03T07:28:44]i359: Paused automatic updates."
+        }
+      ],
+      "summary": "Critical threats: SQL Injection. Total suspicious events: 2."
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-23 11:34:59",
+    "result": {
+      "total": 1,
+      "strong": 0,
+      "medium": 0,
+      "weak": 1,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "HIGH",
+      "results": [
+        {
+          "masked": "s****0",
+          "length": 6,
+          "strength": "WEAK",
+          "score": 2,
+          "entropy": 31.0,
+          "reused": false,
+          "issues": [
+            "Too short (< 8 chars)",
+            "No uppercase letters",
+            "No special characters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-23 11:35:18",
+    "result": {
+      "total": 1,
+      "strong": 1,
+      "medium": 0,
+      "weak": 0,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "LOW",
+      "results": [
+        {
+          "masked": "m********************m",
+          "length": 22,
+          "strength": "STRONG",
+          "score": 6,
+          "entropy": 133.9,
+          "reused": false,
+          "issues": [
+            "No uppercase letters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-23 12:03:15",
+    "result": {
+      "total": 1,
+      "strong": 0,
+      "medium": 0,
+      "weak": 1,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "HIGH",
+      "results": [
+        {
+          "masked": "s******************g",
+          "length": 20,
+          "strength": "WEAK",
+          "score": 3,
+          "entropy": 94.0,
+          "reused": false,
+          "issues": [
+            "No uppercase letters",
+            "No digits",
+            "No special characters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-23 12:03:39",
+    "result": {
+      "total": 1,
+      "strong": 1,
+      "medium": 0,
+      "weak": 0,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "LOW",
+      "results": [
+        {
+          "masked": "S*********************g",
+          "length": 23,
+          "strength": "STRONG",
+          "score": 6,
+          "entropy": 147.0,
+          "reused": false,
+          "issues": [
+            "No digits"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Password Risk Analyzer",
+    "timestamp": "2026-03-23 12:04:28",
+    "result": {
+      "total": 1,
+      "strong": 0,
+      "medium": 0,
+      "weak": 1,
+      "critical": 0,
+      "reused": 0,
+      "overall_risk": "HIGH",
+      "results": [
+        {
+          "masked": "7********4",
+          "length": 10,
+          "strength": "WEAK",
+          "score": 2,
+          "entropy": 33.2,
+          "reused": false,
+          "issues": [
+            "No uppercase letters",
+            "No lowercase letters",
+            "No special characters"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-24 17:20:44",
+    "result": {
+      "verdict": "CLEAN",
+      "risk_score": 0,
+      "flag_count": 0,
+      "image_size": "1920x923",
+      "file_size": 1285620,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "5.7868 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.4590 (chi2=35718.93)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": false
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=5.120 G=5.672 B=5.975 diff=0.855",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1285620 bytes (ratio=0.242)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "No steganographic indicators found."
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-24 17:21:04",
+    "result": {
+      "verdict": "CLEAN",
+      "risk_score": 0,
+      "flag_count": 0,
+      "image_size": "1920x923",
+      "file_size": 1285620,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "5.7868 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.4590 (chi2=35718.93)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": false
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=5.120 G=5.672 B=5.975 diff=0.855",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1285620 bytes (ratio=0.242)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "No steganographic indicators found."
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-24 17:22:05",
+    "result": {
+      "verdict": "CLEAN",
+      "risk_score": 0,
+      "flag_count": 0,
+      "image_size": "1920x923",
+      "file_size": 1285620,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "5.7868 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.4590 (chi2=35718.93)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": false
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=5.120 G=5.672 B=5.975 diff=0.855",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1285620 bytes (ratio=0.242)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "No steganographic indicators found."
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-24 17:23:52",
+    "result": {
+      "verdict": "SUSPICIOUS",
+      "risk_score": 30,
+      "flag_count": 1,
+      "image_size": "672x1536",
+      "file_size": 1612173,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "7.4875 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.5000 (chi2=0.00)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": true
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=7.014 G=7.241 B=7.192 diff=0.227",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1612173 bytes (ratio=0.521)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "1 anomalies found. Patterns consistent with steganographic embedding."
+    }
+  },
+  {
+    "module": "File Integrity Monitor",
+    "timestamp": "2026-03-26 10:46:45",
+    "result": {
+      "status": "NO_BASELINE",
+      "filename": "Screenshot_2025-09-04_02_48_32.png",
+      "message": "No baseline found for this file. Save a baseline first."
+    }
+  },
+  {
+    "module": "File Integrity Monitor",
+    "timestamp": "2026-03-26 10:47:09",
+    "result": {
+      "status": "TAMPERED",
+      "filename": "Screenshot_2025-09-04_02_48_32.png",
+      "baseline_time": "2026-03-26 10:46:59",
+      "check_time": "2026-03-26 10:47:09",
+      "current_hash": "71753dc7bebd53ceb8b0a6f4269580350ac2f5d0db6eee12f24a3f53c9ee35ac",
+      "original_hash": "71753dc7bebd53ceb8b0a6f4269580350ac2f5d0db6eee12f24a3f53c9ee35ac",
+      "current_size": 1146902,
+      "changes": [
+        {
+          "field": "Modified Time",
+          "original": "2026-03-26 10:46:59",
+          "current": "2026-03-26 10:47:09",
+          "severity": "MEDIUM"
+        }
+      ],
+      "change_count": 1,
+      "message": "File has been TAMPERED \u2014 1 change(s) detected!"
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-26 10:49:08",
+    "result": {
+      "verdict": "SUSPICIOUS",
+      "risk_score": 30,
+      "flag_count": 1,
+      "image_size": "672x1536",
+      "file_size": 1612173,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "7.4875 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.5000 (chi2=0.00)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": true
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=7.014 G=7.241 B=7.192 diff=0.227",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1612173 bytes (ratio=0.521)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "1 anomalies found. Patterns consistent with steganographic embedding."
+    }
+  },
+  {
+    "module": "Steganography Detector",
+    "timestamp": "2026-03-26 10:49:28",
+    "result": {
+      "verdict": "SUSPICIOUS",
+      "risk_score": 30,
+      "flag_count": 1,
+      "image_size": "672x1536",
+      "file_size": 1073693,
+      "findings": [
+        {
+          "test": "Pixel Entropy",
+          "value": "7.4875 / 8.0",
+          "detail": "High entropy suggests randomness that could indicate embedded data.",
+          "flag": false
+        },
+        {
+          "test": "LSB Distribution",
+          "value": "0.5000 (chi2=0.00)",
+          "detail": "LSB ratio very close to 0.5 may indicate LSB steganography.",
+          "flag": true
+        },
+        {
+          "test": "Channel Entropy Diff",
+          "value": "R=7.014 G=7.241 B=7.192 diff=0.227",
+          "detail": "Large entropy difference between channels may suggest selective channel embedding.",
+          "flag": false
+        },
+        {
+          "test": "File Size Anomaly",
+          "value": "1073693 bytes (ratio=0.347)",
+          "detail": "File size significantly larger than expected for image dimensions.",
+          "flag": false
+        },
+        {
+          "test": "Trailing Data Check",
+          "value": "0 bytes after image end",
+          "detail": "Data found after image EOF marker is a strong indicator of hidden content.",
+          "flag": false
+        }
+      ],
+      "message": "1 anomalies found. Patterns consistent with steganographic embedding."
+    }
+  }
+]

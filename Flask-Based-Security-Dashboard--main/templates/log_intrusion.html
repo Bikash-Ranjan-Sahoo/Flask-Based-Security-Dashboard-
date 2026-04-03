@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Log Intrusion AI{% endblock %}
+{% block breadcrumb %}Log Intrusion AI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">◈</span> AI Log Intrusion Monitor</div>
+  <div class="page-subtitle">ANALYZES AUTH · APPLICATION · SERVER LOGS FOR ATTACK PATTERNS</div>
+</div>
+
+<div class="card">
+  <div class="card-title">▲ Upload Log File</div>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Log File (.log, .txt, auth.log, access.log, syslog)</label>
+      <div class="file-drop">
+        <input type="file" name="logfile" accept=".log,.txt,.csv" required>
+        <div class="file-drop-icon">📋</div>
+        <div class="file-drop-text">Drop log file here or click to browse</div>
+        <div class="file-drop-hint">auth.log / access.log / syslog / application.log</div>
+        <div class="file-name-display"></div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">◈ ANALYZE LOG</button>
+  </form>
+</div>
+
+{% if result %}
+{% if result.error %}
+<div class="alert alert-critical">⚠ Error: {{ result.error }}</div>
+{% else %}
+
+<!-- Risk Summary -->
+<div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+  <div class="stat-box {% if result.risk_level in ['CRITICAL','HIGH'] %}red{% elif result.risk_level == 'MEDIUM' %}orange{% else %}green{% endif %}">
+    <div class="stat-value" style="font-size:20px;">{{ result.risk_level }}</div>
+    <div class="stat-label">Risk Level</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value">{{ result.risk_score }}</div>
+    <div class="stat-label">Risk Score /100</div>
+  </div>
+  <div class="stat-box red">
+    <div class="stat-value">{{ result.total_threats }}</div>
+    <div class="stat-label">Threats Found</div>
+  </div>
+  <div class="stat-box orange">
+    <div class="stat-value">{{ result.brute_force_ips|length }}</div>
+    <div class="stat-label">Brute Force IPs</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value">{{ result.total_lines }}</div>
+    <div class="stat-label">Lines Analyzed</div>
+  </div>
+</div>
+
+<!-- Risk bar -->
+<div class="card">
+  <div class="card-title">◉ Risk Assessment</div>
+  <div class="risk-meter">
+    <div class="risk-meter-label"><span>RISK SCORE</span><span>{{ result.risk_score }}/100</span></div>
+    <div class="risk-bar-track">
+      <div class="risk-bar-fill" style="width:{{ result.risk_score }}%;background:{% if result.risk_score>=70 %}var(--red){% elif result.risk_score>=40 %}var(--orange){% elif result.risk_score>=15 %}var(--yellow){% else %}var(--green){% endif %}"></div>
+    </div>
+  </div>
+  <div class="alert alert-{% if result.risk_level=='CRITICAL' %}critical{% elif result.risk_level=='HIGH' %}high{% elif result.risk_level=='MEDIUM' %}medium{% else %}clean{% endif %}">
+    ▶ {{ result.summary }}
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- Threat breakdown -->
+  <div class="card">
+    <div class="card-title">◎ Threat Breakdown</div>
+    {% if result.threat_breakdown %}
+    <table class="data-table">
+      <tr><th>Threat Type</th><th>Count</th><th>Severity</th></tr>
+      {% for ttype, count in result.threat_breakdown.items() %}
+      <tr>
+        <td>{{ ttype }}</td>
+        <td><span style="font-family:var(--mono);color:var(--accent)">{{ count }}</span></td>
+        <td>
+          {% set sev_map = {'Brute Force':'HIGH','SQL Injection':'CRITICAL','XSS Attempt':'MEDIUM','Path Traversal':'HIGH','Privilege Escalation':'CRITICAL','Suspicious Command':'HIGH','Rootkit / Malware':'CRITICAL','Account Lockout':'MEDIUM'} %}
+          {% set sev = sev_map.get(ttype, 'LOW') %}
+          <span class="badge badge-{{ sev|lower }}">{{ sev }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div style="color:var(--green);font-family:var(--mono);font-size:12px;">No threats detected.</div>
+    {% endif %}
+  </div>
+
+  <!-- Top offending IPs -->
+  <div class="card">
+    <div class="card-title">◬ Top Offending IPs</div>
+    {% if result.top_offending_ips %}
+    <table class="data-table">
+      <tr><th>IP Address</th><th>Events</th><th>Status</th></tr>
+      {% for ip, cnt in result.top_offending_ips.items() %}
+      <tr>
+        <td style="color:var(--orange)">{{ ip }}</td>
+        <td>{{ cnt }}</td>
+        <td>
+          {% if ip in result.brute_force_ips %}<span class="badge badge-critical">BRUTE FORCE</span>{% else %}<span class="badge badge-high">SUSPICIOUS</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div style="color:var(--text3);font-family:var(--mono);font-size:12px;">No IP data.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Brute force -->
+{% if result.brute_force_ips %}
+<div class="card">
+  <div class="card-title" style="color:var(--red)">⚠ Brute Force Clusters Detected</div>
+  <table class="data-table">
+    <tr><th>IP Address</th><th>Failed Login Attempts</th><th>Risk</th></tr>
+    {% for ip, cnt in result.brute_force_ips.items() %}
+    <tr class="change-row">
+      <td>{{ ip }}</td>
+      <td>{{ cnt }}</td>
+      <td><span class="badge badge-critical">BLOCK IMMEDIATELY</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<!-- Threat events -->
+{% if result.threats %}
+<div class="card">
+  <div class="card-title">▦ Threat Events (Top {{ result.threats|length }})</div>
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <tr><th>#</th><th>Line</th><th>Threat Type</th><th>Severity</th><th>Source IP</th><th>Timestamp</th><th>Snippet</th></tr>
+      {% for t in result.threats %}
+      <tr>
+        <td style="color:var(--text3)">{{ loop.index }}</td>
+        <td style="color:var(--accent)">{{ t.line_no }}</td>
+        <td>{{ t.threat_type }}</td>
+        <td><span class="badge badge-{{ t.severity|lower }}">{{ t.severity }}</span></td>
+        <td style="color:var(--orange)">{{ t.ip }}</td>
+        <td style="color:var(--text3)">{{ t.timestamp }}</td>
+        <td><div class="code-snippet" style="max-width:300px;max-height:40px;font-size:10px;">{{ t.snippet[:120] }}</div></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endif %}
+{% endif %}
+{% endblock %}

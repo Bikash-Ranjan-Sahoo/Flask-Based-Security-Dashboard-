@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}File Anomaly Scanner{% endblock %}
+{% block breadcrumb %}File Anomaly Scanner{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">◎</span> File Anomaly Scanner</div>
+  <div class="page-subtitle">STATIC ANALYSIS · DOUBLE EXTENSIONS · MAGIC BYTES · ENTROPY · SUSPICIOUS STRINGS</div>
+</div>
+
+<div class="card">
+  <div class="card-title">▲ Upload File to Scan</div>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Target File (any type)</label>
+      <div class="file-drop">
+        <input type="file" name="scanfile" required>
+        <div class="file-drop-icon">🔍</div>
+        <div class="file-drop-text">Drop any file here or click to browse</div>
+        <div class="file-drop-hint">Detects double extensions, hidden executables, malicious strings, high entropy</div>
+        <div class="file-name-display"></div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">◎ SCAN FILE</button>
+  </form>
+</div>
+
+{% if result %}
+{% set vc = {'MALICIOUS':'red','SUSPICIOUS':'orange','LOW RISK':'yellow','CLEAN':'green'} %}
+{% set verdict_color = vc.get(result.verdict, 'blue') %}
+
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-box {{ verdict_color }}">
+    <div class="stat-value" style="font-size:16px;">{{ result.verdict }}</div>
+    <div class="stat-label">Verdict</div>
+  </div>
+  <div class="stat-box {{ verdict_color }}">
+    <div class="stat-value">{{ result.risk_score }}</div>
+    <div class="stat-label">Risk Score /100</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value">{{ result.flag_count }}</div>
+    <div class="stat-label">Flags Raised</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value" style="font-size:13px;">{{ (result.file_size / 1024)|round(1) }} KB</div>
+    <div class="stat-label">File Size</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">◉ Scan Result —
+    <span class="badge badge-{% if result.verdict=='MALICIOUS' %}critical{% elif result.verdict=='SUSPICIOUS' %}high{% elif result.verdict=='LOW RISK' %}medium{% else %}clean{% endif %}">
+      {{ result.verdict }}
+    </span>
+  </div>
+
+  <div class="risk-meter">
+    <div class="risk-meter-label"><span>THREAT SCORE</span><span>{{ result.risk_score }}/100</span></div>
+    <div class="risk-bar-track">
+      <div class="risk-bar-fill" style="width:{{ result.risk_score }}%;background:{% if result.risk_score>=70 %}var(--red){% elif result.risk_score>=35 %}var(--orange){% elif result.risk_score>0 %}var(--yellow){% else %}var(--green){% endif %}"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">FILENAME: <span style="color:var(--accent)">{{ result.filename }}</span></div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">EXTENSION: <span style="color:var(--yellow)">{{ result.extension or 'none' }}</span></div>
+  </div>
+</div>
+
+{% if result.flags %}
+<div class="card">
+  <div class="card-title">⚠ Indicator Flags</div>
+  <table class="data-table">
+    <tr><th>Flag Type</th><th>Severity</th><th>Detail</th></tr>
+    {% for flag in result.flags %}
+    <tr {% if flag.severity in ('CRITICAL','HIGH') %}class="change-row"{% endif %}>
+      <td style="font-weight:600">{{ flag.type }}</td>
+      <td>
+        <span class="badge badge-{% if flag.severity=='CRITICAL' %}critical{% elif flag.severity=='HIGH' %}high{% elif flag.severity=='MEDIUM' %}medium{% elif flag.severity=='INFO' %}info{% else %}low{% endif %}">
+          {{ flag.severity }}
+        </span>
+      </td>
+      <td style="color:var(--text2);word-break:break-word;max-width:400px;">{{ flag.detail }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if result.verdict == 'CLEAN' %}
+<div class="alert alert-clean">✓ No malicious indicators detected. File appears safe based on static analysis.</div>
+{% endif %}
+{% endif %}
+{% endblock %}

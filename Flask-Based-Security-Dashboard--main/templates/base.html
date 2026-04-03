@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}SecureWatch{% endblock %} — AI Security Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/main.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon"></div>
+      <span class="logo-text">SECWATCH</span>
+    </div>
+    <div class="logo-sub">AI Security Platform</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Modules</div>
+    <a href="/" class="nav-item {% if request.endpoint == 'index' %}active{% endif %}"><span class="nav-icon">⬡</span> Dashboard</a>
+    <a href="/log-intrusion" class="nav-item {% if request.endpoint == 'log_intrusion' %}active{% endif %}"><span class="nav-icon">◈</span> Log Intrusion AI</a>
+    <a href="/file-integrity" class="nav-item {% if request.endpoint == 'file_integrity' %}active{% endif %}"><span class="nav-icon">◧</span> File Integrity</a>
+    <a href="/file-anomaly" class="nav-item {% if request.endpoint == 'file_anomaly' %}active{% endif %}"><span class="nav-icon">◎</span> Anomaly Scanner</a>
+    <a href="/stego-detection" class="nav-item {% if request.endpoint == 'stego_detection' %}active{% endif %}"><span class="nav-icon">◫</span> Stego Detection</a>
+    <a href="/password-analyzer" class="nav-item {% if request.endpoint == 'password_analyzer' %}active{% endif %}"><span class="nav-icon">◬</span> Password Analyzer</a>
+    <a href="/log-integrity" class="nav-item {% if request.endpoint == 'log_integrity' %}active{% endif %}"><span class="nav-icon">◱</span> Log Integrity</a>
+    <div class="nav-section" style="margin-top:12px;">Reports</div>
+    <a href="/reports" class="nav-item {% if request.endpoint == 'reports' %}active{% endif %}"><span class="nav-icon">▦</span> All Reports</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div><span class="status-dot"></span>System Online</div>
+    <div style="margin-top:4px;">v2.0.0 · Python/Flask</div>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span style="color:var(--accent)">SECWATCH</span>
+      <span class="breadcrumb-sep">/</span>
+      <span>{% block breadcrumb %}Dashboard{% endblock %}</span>
+    </div>
+    <div class="topbar-right">
+      <span class="threat-ticker">● MONITOR ACTIVE</span>
+      <span id="clock" style="color:var(--text2)"></span>
+    </div>
+  </div>
+  <div class="content fade-in">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<script>
+function updateClock(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-US',{hour12:false});}
+setInterval(updateClock,1000);updateClock();
+document.querySelectorAll('.file-drop').forEach(d=>{
+  const i=d.querySelector('input[type="file"]'),s=d.querySelector('.file-name-display');
+  if(i&&s){i.addEventListener('change',()=>{s.textContent=i.files[0]?.name||''});}
+  d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('drag-over');});
+  d.addEventListener('dragleave',()=>d.classList.remove('drag-over'));
+  d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('drag-over');});
+});
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

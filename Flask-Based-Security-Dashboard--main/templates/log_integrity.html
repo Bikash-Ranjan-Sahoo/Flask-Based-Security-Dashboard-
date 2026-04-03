@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Log Integrity{% endblock %}
+{% block breadcrumb %}Log Integrity Verifier{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">◱</span> Log Integrity Verifier</div>
+  <div class="page-subtitle">ANTI-FORENSICS DETECTION · SHA-256 LINE-BY-LINE HASH VERIFICATION</div>
+</div>
+
+<div class="card">
+  <div class="card-title">▲ Upload Log File</div>
+  <div class="alert alert-info">
+    <strong>Workflow:</strong> Upload a log → click "Seal Log" to fingerprint it. Later, upload the same log → click "Verify Integrity" to detect any tampering, line deletions, or insertions.
+  </div>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Log File</label>
+      <div class="file-drop">
+        <input type="file" name="logfile" accept=".log,.txt" required>
+        <div class="file-drop-icon">🔐</div>
+        <div class="file-drop-text">Drop log file here or click to browse</div>
+        <div class="file-drop-hint">auth.log / syslog / access.log / application.log</div>
+        <div class="file-name-display"></div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="submit" name="action" value="seal" class="btn btn-secondary">🔐 SEAL LOG</button>
+      <button type="submit" name="action" value="verify" class="btn btn-primary">◱ VERIFY INTEGRITY</button>
+    </div>
+  </form>
+</div>
+
+{% if result %}
+{% if result.status == 'SEALED' %}
+<div class="card">
+  <div class="card-title" style="color:var(--accent)">✓ Log Sealed Successfully</div>
+  <div class="alert alert-info">Log "{{ result.filename }}" fingerprinted with {{ result.line_count }} line hashes.</div>
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-box blue"><div class="stat-value">{{ result.line_count }}</div><div class="stat-label">Lines Hashed</div></div>
+    <div class="stat-box blue"><div class="stat-value" style="font-size:13px;">{{ result.size }} B</div><div class="stat-label">File Size</div></div>
+    <div class="stat-box green"><div class="stat-value" style="font-size:11px;">SEALED</div><div class="stat-label">Status</div></div>
+  </div>
+  <div class="section-title" style="margin-top:12px;">SHA-256 Fingerprint</div>
+  <div class="hash-display">{{ result.sha256 }}</div>
+  <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px;">Sealed at: {{ result.sealed_at }}</div>
+</div>
+
+{% elif result.status == 'NO_SEAL' %}
+<div class="alert alert-medium">⚠ {{ result.message }}</div>
+
+{% elif result.status == 'INTACT' %}
+<div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="stat-box green"><div class="stat-value" style="font-size:18px;">INTACT</div><div class="stat-label">Status</div></div>
+  <div class="stat-box green"><div class="stat-value">{{ result.original_lines }}</div><div class="stat-label">Lines Verified</div></div>
+  <div class="stat-box blue"><div class="stat-value" style="font-size:10px;">{{ result.verified_at }}</div><div class="stat-label">Verified At</div></div>
+</div>
+<div class="card">
+  <div class="card-title">◉ Verification Report — <span class="badge badge-intact">INTACT</span></div>
+  <div class="alert alert-clean">✓ {{ result.message }}</div>
+  <div class="grid-2" style="margin-top:12px;">
+    <div>
+      <div class="section-title">Sealed Hash</div>
+      <div class="hash-display">{{ result.sha256_match and result.current_hash or 'N/A' }}</div>
+    </div>
+    <div>
+      <div class="section-title">Seal Date</div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--accent);padding:10px 0;">{{ result.sealed_at }}</div>
+    </div>
+  </div>
+</div>
+
+{% elif result.status == 'TAMPERED' %}
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-box red"><div class="stat-value" style="font-size:16px;">TAMPERED</div><div class="stat-label">Status</div></div>
+  <div class="stat-box red"><div class="stat-value">{{ result.changed_line_numbers|length }}</div><div class="stat-label">Modified Lines</div></div>
+  <div class="stat-box orange"><div class="stat-value">{{ result.lines_added_or_removed|abs }}</div><div class="stat-label">Lines Added/Removed</div></div>
+  <div class="stat-box blue"><div class="stat-value" style="font-size:10px;">{{ result.verified_at }}</div><div class="stat-label">Check Time</div></div>
+</div>
+
+<div class="card">
+  <div class="card-title" style="color:var(--red)">⚠ TAMPERING DETECTED — <span class="badge badge-tampered">TAMPERED</span></div>
+  <div class="alert alert-critical">⚠ {{ result.message }}</div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div>
+      <div class="section-title">Original Hash (Seal)</div>
+      <div class="hash-display">{{ result.original_hash }}</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:6px;">Original size: {{ result.original_size }} bytes · {{ result.original_lines }} lines</div>
+    </div>
+    <div>
+      <div class="section-title">Current Hash (Mismatch)</div>
+      <div class="hash-display" style="color:var(--red);border-color:var(--red)">{{ result.current_hash }}</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-top:6px;">Current size: {{ result.current_size }} bytes · {{ result.current_lines }} lines</div>
+    </div>
+  </div>
+</div>
+
+{% if result.changed_line_numbers %}
+<div class="card">
+  <div class="card-title" style="color:var(--red)">◎ Modified Line Numbers</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:12px;">
+    {% for ln in result.changed_line_numbers %}
+    <span style="background:var(--red-dim);color:var(--red);border:1px solid var(--red);padding:3px 10px;border-radius:2px;">Line {{ ln }}</span>
+    {% endfor %}
+    {% if result.changed_line_numbers|length == 20 %}
+    <span style="color:var(--text3);font-size:11px;padding:3px 8px;">+ more...</span>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endif %}
+{% endif %}
+{% endblock %}

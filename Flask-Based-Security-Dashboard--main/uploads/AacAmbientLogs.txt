@@ -1,0 +1,82 @@
+[1FA4:2CE4][2024-08-03T07:28:44]i001: Burn v3.11.2.4516, Windows v10.0 (Build 22631: Service Pack 0), path: C:\Windows\Temp\{C156500A-50F2-49C1-8F47-BA3247F3B95B}\.cr\AacAmbientSetup.exe
+[1FA4:2CE4][2024-08-03T07:28:44]i009: Command Line: '-burn.clean.room=C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\AacAmbientSetup.exe -burn.filehandle.attached=596 -burn.filehandle.self=576 /quiet /norestart /l C:\Windows\log\AacAmbientLogs.txt ALLUSERS=1'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleOriginalSource' to value 'C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\AacAmbientSetup.exe'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleOriginalSourceFolder' to value 'C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleLog' to value 'C:\Windows\log\AacAmbientLogs.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleName' to value 'ASUS Ambient HAL'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleManufacturer' to value 'ASUSTeK COMPUTER INC.'
+[1FA4:2D68][2024-08-03T07:28:44]i000: Setting numeric variable 'WixStdBALanguageId' to value 1033
+[1FA4:2D68][2024-08-03T07:28:44]i000: Setting version variable 'WixBundleFileVersion' to value '2.7.0.0'
+[1FA4:2CE4][2024-08-03T07:28:44]i100: Detect begin, 4 packages
+[1FA4:2CE4][2024-08-03T07:28:44]i101: Detected package: DetectRebootexe, state: Absent, cached: None
+[1FA4:2CE4][2024-08-03T07:28:44]i101: Detected package: InstallNetRuntimeEXE, state: Absent, cached: None
+[1FA4:2CE4][2024-08-03T07:28:44]i101: Detected package: Setup, state: Absent, cached: None
+[1FA4:2CE4][2024-08-03T07:28:44]i101: Detected package: Setup64, state: Absent, cached: None
+[1FA4:2CE4][2024-08-03T07:28:44]i199: Detect complete, result: 0x0
+[1FA4:2CE4][2024-08-03T07:28:44]i200: Plan begin, 4 packages, action: Install
+[1FA4:2CE4][2024-08-03T07:28:44]w321: Skipping dependency registration on package with no dependency providers: DetectRebootexe
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleLog_DetectRebootexe' to value 'C:\Windows\log\AacAmbientLogs_000_DetectRebootexe.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleRollbackLog_DetectRebootexe' to value 'C:\Windows\log\AacAmbientLogs_000_DetectRebootexe_rollback.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]w321: Skipping dependency registration on package with no dependency providers: InstallNetRuntimeEXE
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleLog_InstallNetRuntimeEXE' to value 'C:\Windows\log\AacAmbientLogs_001_InstallNetRuntimeEXE.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]i052: Condition 'NOT VersionNT64' evaluates to false.
+[1FA4:2CE4][2024-08-03T07:28:44]i052: Condition 'VersionNT64' evaluates to true.
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleRollbackLog_Setup64' to value 'C:\Windows\log\AacAmbientLogs_002_Setup64_rollback.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]i000: Setting string variable 'WixBundleLog_Setup64' to value 'C:\Windows\log\AacAmbientLogs_002_Setup64.txt'
+[1FA4:2CE4][2024-08-03T07:28:44]i201: Planned package: DetectRebootexe, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: Uninstall, cache: Yes, uncache: Yes, dependency: None
+[1FA4:2CE4][2024-08-03T07:28:44]i201: Planned package: InstallNetRuntimeEXE, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: None, cache: Yes, uncache: Yes, dependency: None
+[1FA4:2CE4][2024-08-03T07:28:44]i201: Planned package: Setup, state: Absent, default requested: Absent, ba requested: Absent, execute: None, rollback: None, cache: No, uncache: No, dependency: None
+[1FA4:2CE4][2024-08-03T07:28:44]i201: Planned package: Setup64, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: Uninstall, cache: Yes, uncache: No, dependency: Register
+[1FA4:2CE4][2024-08-03T07:28:44]i299: Plan complete, result: 0x0
+[1FA4:2CE4][2024-08-03T07:28:44]i300: Apply begin
+[1FA4:2CE4][2024-08-03T07:28:44]i010: Launching elevated engine process.
+[1FA4:2CE4][2024-08-03T07:28:44]i011: Launched elevated engine process.
+[1FA4:2CE4][2024-08-03T07:28:44]i012: Connected to elevated engine.
+[1050:2F5C][2024-08-03T07:28:44]i358: Pausing automatic updates.
+[1050:2F5C][2024-08-03T07:28:44]i359: Paused automatic updates.
+[1050:2F5C][2024-08-03T07:28:44]i370: Session begin, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}, options: 0x7, disable resume: No
+[1050:2F5C][2024-08-03T07:28:44]i000: Caching bundle from: 'C:\Windows\Temp\{A9A49A83-8E59-4F28-B89B-81BC50AA8C01}\.be\AacAmbientSetup.exe' to: 'C:\ProgramData\Package Cache\{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}\AacAmbientSetup.exe'
+[1050:2F5C][2024-08-03T07:28:44]i320: Registering bundle dependency provider: {4ca6df8f-d753-49f6-a5da-ebee19a56f2f}, version: 2.7.0.0
+[1050:2F5C][2024-08-03T07:28:44]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}, resume: Active, restart initiated: No, disable resume: No
+[1050:2634][2024-08-03T07:28:44]i305: Verified acquired payload: DetectRebootexe at path: C:\ProgramData\Package Cache\.unverified\DetectRebootexe, moving to: C:\ProgramData\Package Cache\5DCB772D7244607F7E7665A722EAC630C52D6880\DetectPendingReboots.exe.
+[1050:2634][2024-08-03T07:28:44]i304: Verified existing payload: pay8C76303A4E17D1868AA368D3450B379D at path: C:\ProgramData\Package Cache\5DCB772D7244607F7E7665A722EAC630C52D6880\DetectPendingReboots.exe.
+[1050:2634][2024-08-03T07:28:44]i305: Verified acquired payload: InstallNetRuntimeEXE at path: C:\ProgramData\Package Cache\.unverified\InstallNetRuntimeEXE, moving to: C:\ProgramData\Package Cache\9525BA632A628128EC7113AC9D34FE1C24DAB843\dotnet-runtime-6.0.16-win-x64.exe.
+[1050:2634][2024-08-03T07:28:44]i305: Verified acquired payload: payE6F76C7396F878C23F73EE381F2DA915 at path: C:\ProgramData\Package Cache\.unverified\payE6F76C7396F878C23F73EE381F2DA915, moving to: C:\ProgramData\Package Cache\9525BA632A628128EC7113AC9D34FE1C24DAB843\dotnet-runtime.exe.
+[1050:2634][2024-08-03T07:28:44]i305: Verified acquired payload: Setup64 at path: C:\ProgramData\Package Cache\.unverified\Setup64, moving to: C:\ProgramData\Package Cache\{2D7710B3-1561-486D-901F-458770B079D1}v2.7.0.0\AacSetup.msi.
+[1050:2F5C][2024-08-03T07:28:44]i301: Applying execute package: DetectRebootexe, action: Install, path: C:\ProgramData\Package Cache\5DCB772D7244607F7E7665A722EAC630C52D6880\DetectPendingReboots.exe, arguments: '"C:\ProgramData\Package Cache\5DCB772D7244607F7E7665A722EAC630C52D6880\DetectPendingReboots.exe"  6CECE5B5-D4EB-4BCD-86D0-3A429AAFE74C'
+[1FA4:2CE4][2024-08-03T07:28:44]i319: Applied execute package: DetectRebootexe, result: 0x0, restart: None
+[1050:2F5C][2024-08-03T07:28:44]i301: Applying execute package: InstallNetRuntimeEXE, action: Install, path: C:\ProgramData\Package Cache\9525BA632A628128EC7113AC9D34FE1C24DAB843\dotnet-runtime-6.0.16-win-x64.exe, arguments: '"C:\ProgramData\Package Cache\9525BA632A628128EC7113AC9D34FE1C24DAB843\dotnet-runtime-6.0.16-win-x64.exe"  /install /s'
+[1FA4:2CE4][2024-08-03T07:28:46]i319: Applied execute package: InstallNetRuntimeEXE, result: 0x0, restart: None
+[1050:2F5C][2024-08-03T07:28:46]i323: Registering package dependency provider: {2D7710B3-1561-486D-901F-458770B079D1}, version: 2.7.0.0, package: Setup64
+[1050:2F5C][2024-08-03T07:28:46]i301: Applying execute package: Setup64, action: Install, path: C:\ProgramData\Package Cache\{2D7710B3-1561-486D-901F-458770B079D1}v2.7.0.0\AacSetup.msi, arguments: ' ARPSYSTEMCOMPONENT="1" MSIFASTINSTALL="7" UNINSTALLER_PATH="{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}\AacAmbientSetup.exe"'
+[1FA4:2CE4][2024-08-03T07:28:48]i319: Applied execute package: Setup64, result: 0x0, restart: None
+[1050:2F5C][2024-08-03T07:28:48]i325: Registering dependency: {4ca6df8f-d753-49f6-a5da-ebee19a56f2f} on package provider: {2D7710B3-1561-486D-901F-458770B079D1}, package: Setup64
+[1050:2F5C][2024-08-03T07:28:48]i351: Removing cached package: DetectRebootexe, from path: C:\ProgramData\Package Cache\5DCB772D7244607F7E7665A722EAC630C52D6880\
+[1050:2F5C][2024-08-03T07:28:48]i351: Removing cached package: InstallNetRuntimeEXE, from path: C:\ProgramData\Package Cache\9525BA632A628128EC7113AC9D34FE1C24DAB843\
+[1050:2F5C][2024-08-03T07:28:48]i372: Session end, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}, resume: ARP, restart: None, disable resume: No
+[1050:2F5C][2024-08-03T07:28:48]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{4ca6df8f-d753-49f6-a5da-ebee19a56f2f}, resume: ARP, restart initiated: No, disable resume: No
+[1FA4:2CE4][2024-08-03T07:28:48]i399: Apply complete, result: 0x0, restart: None, ba requested restart:  No
+[1FA4:2CE4][2024-08-03T07:28:48]i500: Shutting down, exit code: 0x0
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: VersionNT64 = 10.0.0.0
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleAction = 5
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleElevated = 1
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleFileVersion = 2.7.0.0
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleInstalled = 0
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleLog = C:\Windows\log\AacAmbientLogs.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleLog_DetectRebootexe = C:\Windows\log\AacAmbientLogs_000_DetectRebootexe.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleLog_InstallNetRuntimeEXE = C:\Windows\log\AacAmbientLogs_001_InstallNetRuntimeEXE.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleLog_Setup64 = C:\Windows\log\AacAmbientLogs_002_Setup64.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleManufacturer = ASUSTeK COMPUTER INC.
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleName = ASUS Ambient HAL
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleOriginalSource = C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\AacAmbientSetup.exe
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleOriginalSourceFolder = C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleProviderKey = {4ca6df8f-d753-49f6-a5da-ebee19a56f2f}
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleRollbackLog_DetectRebootexe = C:\Windows\log\AacAmbientLogs_000_DetectRebootexe_rollback.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleRollbackLog_Setup64 = C:\Windows\log\AacAmbientLogs_002_Setup64_rollback.txt
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleSourceProcessFolder = C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleSourceProcessPath = C:\eSupport\Factory\ProcTool\FacProc\Component\ASUS_DYNAMIC-LIGHTING_ROG\External\AacAmbientSetup.exe
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleTag = 
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleUILevel = 2
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixBundleVersion = 2.7.0.0
+[1FA4:2CE4][2024-08-03T07:28:48]i410: Variable: WixStdBALanguageId = 1033
+[1FA4:2CE4][2024-08-03T07:28:48]i007: Exit code: 0x0, restarting: No

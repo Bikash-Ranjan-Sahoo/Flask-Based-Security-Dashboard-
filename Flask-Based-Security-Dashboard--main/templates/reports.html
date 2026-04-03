@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block breadcrumb %}All Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">▦</span> Security Reports</div>
+  <div class="page-subtitle">COMPLETE SCAN HISTORY — ALL MODULES</div>
+</div>
+
+{% if not reports %}
+<div class="card">
+  <div style="text-align:center;padding:48px;font-family:var(--mono);color:var(--text3);">
+    <div style="font-size:48px;margin-bottom:16px;">▦</div>
+    <div style="font-size:14px;margin-bottom:8px;color:var(--text2)">No reports yet</div>
+    <div style="font-size:11px;">Run scans from any module to generate reports.</div>
+  </div>
+</div>
+{% else %}
+<div class="card" style="padding:16px 24px;margin-bottom:20px;">
+  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3)">
+      TOTAL REPORTS: <span style="color:var(--accent)">{{ reports|length }}</span>
+    </div>
+    <div style="flex:1"></div>
+    <input id="filterInput" type="text" placeholder="Filter by module or status..."
+      style="background:var(--bg3);border:1px solid var(--border2);border-radius:3px;padding:6px 12px;color:var(--text);font-family:var(--mono);font-size:11px;outline:none;width:240px;">
+  </div>
+</div>
+
+<div id="reportsList">
+{% for r in reports %}
+{% set mod = r.module %}
+{% set res = r.result %}
+<div class="card report-card" style="padding:16px 20px;margin-bottom:12px;" data-module="{{ mod }}">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+        <span style="font-family:var(--head);font-size:14px;font-weight:600;color:#fff">{{ mod }}</span>
+        {% if res.risk_level is defined %}
+          <span class="badge badge-{% if res.risk_level in ('CRITICAL','TAMPERED','LIKELY STEGO','MALICIOUS') %}critical{% elif res.risk_level in ('HIGH','SUSPICIOUS') %}high{% elif res.risk_level in ('MEDIUM','LOW RISK') %}medium{% elif res.risk_level in ('CLEAN','INTACT') %}clean{% else %}info{% endif %}">
+            {{ res.risk_level }}
+          </span>
+        {% elif res.status is defined %}
+          <span class="badge badge-{% if res.status in ('TAMPERED',) %}tampered{% elif res.status in ('INTACT','CLEAN','BASELINE_SAVED','SEALED') %}intact{% elif res.status == 'NO_BASELINE' %}medium{% else %}info{% endif %}">
+            {{ res.status }}
+          </span>
+        {% elif res.verdict is defined %}
+          <span class="badge badge-{% if res.verdict in ('MALICIOUS','LIKELY STEGO') %}critical{% elif res.verdict in ('SUSPICIOUS','TAMPERED') %}high{% elif res.verdict in ('LOW RISK',) %}medium{% elif res.verdict == 'CLEAN' %}clean{% else %}info{% endif %}">
+            {{ res.verdict }}
+          </span>
+        {% elif res.overall_risk is defined %}
+          <span class="badge badge-{% if res.overall_risk=='CRITICAL' %}critical{% elif res.overall_risk=='HIGH' %}high{% elif res.overall_risk=='MEDIUM' %}medium{% else %}clean{% endif %}">
+            RISK: {{ res.overall_risk }}
+          </span>
+        {% endif %}
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:6px;">
+        {{ r.timestamp }}
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text2);">
+        {% if res.message is defined %}{{ res.message[:180] }}{% endif %}
+        {% if res.total_threats is defined %} · Threats: <span style="color:var(--red)">{{ res.total_threats }}</span>{% endif %}
+        {% if res.filename is defined %} · File: <span style="color:var(--accent)">{{ res.filename }}</span>{% endif %}
+        {% if res.total is defined %} · Passwords: {{ res.total }} | Critical: <span style="color:var(--red)">{{ res.critical }}</span> | Reused: <span style="color:var(--orange)">{{ res.reused }}</span>{% endif %}
+      </div>
+    </div>
+    {% if res.risk_score is defined %}
+    <div style="text-align:right;flex-shrink:0">
+      <div style="font-family:var(--mono);font-size:22px;font-weight:bold;color:{% if res.risk_score>=70 %}var(--red){% elif res.risk_score>=40 %}var(--orange){% elif res.risk_score>0 %}var(--yellow){% else %}var(--green){% endif %}">
+        {{ res.risk_score }}
+      </div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:2px;">SCORE</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+
+<script>
+const filterInput = document.getElementById('filterInput');
+if(filterInput){
+  filterInput.addEventListener('input', function(){
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.report-card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+}
+</script>
+{% endblock %}

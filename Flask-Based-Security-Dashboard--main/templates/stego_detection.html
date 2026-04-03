@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Steganography Detection{% endblock %}
+{% block breadcrumb %}Steganography Detection{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">◫</span> Steganography Detector</div>
+  <div class="page-subtitle">LSB ANALYSIS · PIXEL ENTROPY · TRAILING DATA · CHANNEL DISTRIBUTION</div>
+</div>
+
+<div class="card">
+  <div class="card-title">▲ Upload Image File</div>
+  <div class="alert alert-info">Analyzes images for hidden data using entropy analysis, LSB distribution, channel uniformity, and trailing byte detection.</div>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Image File (PNG, JPG, BMP, GIF, TIFF, WEBP)</label>
+      <div class="file-drop">
+        <input type="file" name="imagefile" accept=".png,.jpg,.jpeg,.bmp,.gif,.tiff,.webp" required>
+        <div class="file-drop-icon">🖼️</div>
+        <div class="file-drop-text">Drop image here or click to browse</div>
+        <div class="file-drop-hint">PNG and BMP recommended for best analysis accuracy</div>
+        <div class="file-name-display"></div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">◫ ANALYZE IMAGE</button>
+  </form>
+</div>
+
+{% if result %}
+{% if result.verdict == 'UNSUPPORTED' %}
+<div class="alert alert-medium">⚠ {{ result.message }}</div>
+{% elif result.verdict == 'ERROR' %}
+<div class="alert alert-critical">⚠ Analysis Error: {{ result.message }}</div>
+{% else %}
+
+{% set vc = {'LIKELY STEGO':'red','SUSPICIOUS':'orange','LOW RISK':'yellow','CLEAN':'green','UNKNOWN':'blue'} %}
+{% set vc2 = result.verdict.replace(' ','_') %}
+
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-box {{ vc.get(result.verdict,'blue') }}">
+    <div class="stat-value" style="font-size:14px;">{{ result.verdict }}</div>
+    <div class="stat-label">Verdict</div>
+  </div>
+  <div class="stat-box {{ vc.get(result.verdict,'blue') }}">
+    <div class="stat-value">{{ result.risk_score }}</div>
+    <div class="stat-label">Risk Score /100</div>
+  </div>
+  <div class="stat-box orange">
+    <div class="stat-value">{{ result.flag_count }}</div>
+    <div class="stat-label">Tests Flagged</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value" style="font-size:12px;">{{ result.get('image_size','N/A') }}</div>
+    <div class="stat-label">Image Dimensions</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">◉ Detection Report —
+    <span class="badge badge-{% if result.verdict=='LIKELY STEGO' %}critical{% elif result.verdict=='SUSPICIOUS' %}high{% elif result.verdict=='LOW RISK' %}medium{% elif result.verdict=='CLEAN' %}clean{% else %}info{% endif %}">
+      {{ result.verdict }}
+    </span>
+  </div>
+  <div class="risk-meter">
+    <div class="risk-meter-label"><span>STEGO PROBABILITY</span><span>{{ result.risk_score }}/100</span></div>
+    <div class="risk-bar-track">
+      <div class="risk-bar-fill" style="width:{{ result.risk_score }}%;background:{% if result.risk_score>=60 %}var(--red){% elif result.risk_score>=30 %}var(--orange){% elif result.risk_score>0 %}var(--yellow){% else %}var(--green){% endif %}"></div>
+    </div>
+  </div>
+  <div class="alert alert-{% if result.verdict=='LIKELY STEGO' %}critical{% elif result.verdict=='SUSPICIOUS' %}high{% elif result.verdict=='LOW RISK' %}medium{% else %}clean{% endif %}" style="margin-top:12px;">
+    {% if result.verdict=='LIKELY STEGO' %}⚠{% elif result.verdict=='CLEAN' %}✓{% else %}◈{% endif %} {{ result.message }}
+  </div>
+</div>
+
+{% if result.findings %}
+<div class="card">
+  <div class="card-title">▦ Analysis Tests</div>
+  <table class="data-table">
+    <tr><th>Test</th><th>Measured Value</th><th>Detail</th><th>Status</th></tr>
+    {% for f in result.findings %}
+    <tr {% if f.flag %}class="change-row"{% endif %}>
+      <td style="font-weight:600;font-family:var(--head)">{{ f.test }}</td>
+      <td style="color:var(--accent);font-family:var(--mono)">{{ f.value }}</td>
+      <td style="color:var(--text2);font-size:10px;max-width:300px;">{{ f.detail }}</td>
+      <td>
+        {% if f.flag %}
+          <span class="badge badge-high">⚠ FLAGGED</span>
+        {% else %}
+          <span class="badge badge-clean">✓ NORMAL</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% endif %}
+{% endif %}
+{% endblock %}

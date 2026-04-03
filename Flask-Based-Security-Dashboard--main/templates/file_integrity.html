@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}File Integrity{% endblock %}
+{% block breadcrumb %}File Integrity Monitor{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">◧</span> File Integrity Monitor</div>
+  <div class="page-subtitle">SHA-256 BASELINE CREATION + TAMPER DETECTION (LIKE TRIPWIRE)</div>
+</div>
+
+<div class="card">
+  <div class="card-title">▲ Upload File</div>
+  <div class="alert alert-info">
+    <div>
+      <strong>How to use:</strong> First upload a file and click "Save Baseline" to record its fingerprint.
+      Later, upload the same file and click "Check Integrity" to detect any modifications.
+    </div>
+  </div>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Target File (any type)</label>
+      <div class="file-drop">
+        <input type="file" name="targetfile" required>
+        <div class="file-drop-icon">🔒</div>
+        <div class="file-drop-text">Drop file to monitor or click to browse</div>
+        <div class="file-drop-hint">Any file type — configs, binaries, scripts, documents</div>
+        <div class="file-name-display"></div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="submit" name="action" value="baseline" class="btn btn-secondary">◧ SAVE BASELINE</button>
+      <button type="submit" name="action" value="check" class="btn btn-primary">◉ CHECK INTEGRITY</button>
+    </div>
+  </form>
+</div>
+
+{% if result %}
+{% if result.status == 'BASELINE_SAVED' %}
+<div class="card">
+  <div class="card-title" style="color:var(--accent)">✓ Baseline Saved</div>
+  <div class="alert alert-info">Baseline fingerprint saved for "{{ result.filename }}"</div>
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-box blue"><div class="stat-value" style="font-size:14px;">{{ result.size }} B</div><div class="stat-label">File Size</div></div>
+    <div class="stat-box blue"><div class="stat-value" style="font-size:13px;">{{ result.permissions }}</div><div class="stat-label">Permissions</div></div>
+    <div class="stat-box green"><div class="stat-value" style="font-size:11px;">SEALED</div><div class="stat-label">Status</div></div>
+  </div>
+  <div class="section-title" style="margin-top:12px;">SHA-256 Hash</div>
+  <div class="hash-display">{{ result.sha256 }}</div>
+</div>
+
+{% elif result.status == 'NO_BASELINE' %}
+<div class="alert alert-medium">⚠ {{ result.message }}</div>
+
+{% elif result.status in ('CLEAN', 'TAMPERED') %}
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-box {% if result.status=='TAMPERED' %}red{% else %}green{% endif %}">
+    <div class="stat-value" style="font-size:18px;">{{ result.status }}</div>
+    <div class="stat-label">Integrity</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value">{{ result.change_count }}</div>
+    <div class="stat-label">Changes Found</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value" style="font-size:13px;">{{ result.current_size }} B</div>
+    <div class="stat-label">Current Size</div>
+  </div>
+  <div class="stat-box blue">
+    <div class="stat-value" style="font-size:10px;">{{ result.check_time }}</div>
+    <div class="stat-label">Check Time</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">◉ Integrity Report — 
+    <span class="badge badge-{% if result.status=='TAMPERED' %}tampered{% else %}intact{% endif %}">{{ result.status }}</span>
+  </div>
+  <div class="alert alert-{% if result.status=='TAMPERED' %}critical{% else %}clean{% endif %}">
+    {% if result.status == 'TAMPERED' %}⚠{% else %}✓{% endif %} {{ result.message }}
+  </div>
+  <div class="grid-2" style="margin-top:12px;">
+    <div>
+      <div class="section-title">Original Hash (Baseline)</div>
+      <div class="hash-display">{{ result.original_hash }}</div>
+    </div>
+    <div>
+      <div class="section-title">Current Hash</div>
+      <div class="hash-display" style="{% if not result.sha256_match %}color:var(--red);border-color:var(--red){% endif %}">{{ result.current_hash }}</div>
+    </div>
+  </div>
+</div>
+
+{% if result.changes %}
+<div class="card">
+  <div class="card-title" style="color:var(--red)">⚠ Detected Changes</div>
+  <table class="data-table">
+    <tr><th>Attribute</th><th>Original Value</th><th>Current Value</th><th>Severity</th></tr>
+    {% for c in result.changes %}
+    <tr class="change-row">
+      <td>{{ c.field }}</td>
+      <td style="color:var(--text2)">{{ c.original }}</td>
+      <td style="color:var(--red)">{{ c.current }}</td>
+      <td><span class="badge badge-{{ c.severity|lower }}">{{ c.severity }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endif %}
+{% endblock %}

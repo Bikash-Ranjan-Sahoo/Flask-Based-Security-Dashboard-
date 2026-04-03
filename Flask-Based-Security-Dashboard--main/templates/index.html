@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="page-title-icon">⬡</span> Security Dashboard</div>
+  <div class="page-subtitle">AI-POWERED THREAT DETECTION SYSTEM · 7 ACTIVE MODULES</div>
+</div>
+
+<div id="dash-stats" class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-box blue"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total Scans</div></div>
+  <div class="stat-box red"><div class="stat-value" id="stat-intrusion">0</div><div class="stat-label">Intrusion Scans</div></div>
+  <div class="stat-box orange"><div class="stat-value" id="stat-anomaly">0</div><div class="stat-label">Anomaly Scans</div></div>
+  <div class="stat-box green"><div class="stat-value" id="stat-password">0</div><div class="stat-label">Password Checks</div></div>
+</div>
+
+<div class="grid-2">
+  <div>
+    <div class="card">
+      <div class="card-title">◈ Module Overview</div>
+      <div style="display:grid;gap:10px;">
+        {% set modules = [
+          ('/log-intrusion','◈','Log Intrusion AI','Analyzes auth, app & server logs for attack patterns','CRITICAL'),
+          ('/file-integrity','◧','File Integrity Monitor','SHA-256 baseline + tamper detection','HIGH'),
+          ('/file-anomaly','◎','File Anomaly Scanner','Double extension, magic byte & entropy analysis','HIGH'),
+          ('/stego-detection','◫','Steganography Detector','LSB & entropy analysis for hidden data','MEDIUM'),
+          ('/password-analyzer','◬','Password Analyzer','Strength scoring, entropy & reuse detection','HIGH'),
+          ('/log-integrity','◱','Log Integrity Verifier','Anti-forensics: detects log tampering','CRITICAL'),
+        ] %}
+        {% for url, icon, name, desc, sev in modules %}
+        <a href="{{ url }}" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:3px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:20px;color:var(--accent)">{{ icon }}</span>
+          <div style="flex:1">
+            <div style="font-family:var(--head);font-size:14px;font-weight:600;color:#fff">{{ name }}</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">{{ desc }}</div>
+          </div>
+          <span class="badge badge-{% if sev=='CRITICAL' %}critical{% elif sev=='HIGH' %}high{% else %}medium{% endif %}">{{ sev }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-title">▦ Quick Start</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text3);line-height:2;margin-bottom:16px;">
+        <div style="color:var(--accent)"># Install dependencies</div>
+        <div style="background:var(--bg);padding:10px;border-radius:3px;border:1px solid var(--border);margin:8px 0;">
+          pip install flask pillow
+        </div>
+        <div style="color:var(--accent)"># Run the dashboard</div>
+        <div style="background:var(--bg);padding:10px;border-radius:3px;border:1px solid var(--border);margin:8px 0;">
+          python app.py
+        </div>
+        <div style="color:var(--accent)"># Access at</div>
+        <div style="background:var(--bg);padding:10px;border-radius:3px;border:1px solid var(--border);margin:8px 0;">
+          http://localhost:6969
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">◉ System Status</div>
+      {% set checks = [
+        ('Flask App','ONLINE','green'),
+        ('AI Pattern Engine','ACTIVE','green'),
+        ('File Scanner','READY','green'),
+        ('Hash Store','READY','green'),
+        ('Report Logger','ACTIVE','green'),
+      ] %}
+      {% for label, status, color in checks %}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
+        <span style="color:var(--text2)">{{ label }}</span>
+        <span style="color:var(--{{ color }})">● {{ status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('/api/stats').then(r=>r.json()).then(d=>{
+  document.getElementById('stat-total').textContent=d.total||0;
+  const m=d.by_module||{};
+  document.getElementById('stat-intrusion').textContent=m['Log Intrusion AI']||0;
+  document.getElementById('stat-anomaly').textContent=m['File Anomaly Scanner']||0;
+  document.getElementById('stat-password').textContent=m['Password Risk Analyzer']||0;
+});
+</script>
+{% endblock %}
