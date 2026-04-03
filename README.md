@@ -9,41 +9,8 @@ pip install flask pillow
 python app.py
 
 # 3. Open browser
-http://localhost:5000
-📦 Project Structure
-security_dashboard/
-│
-├── app.py                        # Flask app — routes & report saving
-├── requirements.txt              # Dependencies
-├── README.md
-│
-├── modules/
-│   ├── log_intrusion_ai.py       # AI pattern-based log threat detection
-│   ├── file_integrity.py         # SHA-256 baseline + tamper checker
-│   ├── file_anomaly.py           # Static file anomaly scanner
-│   ├── stego_detector.py         # Image steganography detector
-│   ├── password_analyzer.py      # Password strength + risk analyzer
-│   └── log_integrity.py          # Log file seal + verify (anti-forensics)
-│
-├── templates/
-│   ├── base.html                 # Sidebar layout, nav, topbar
-│   ├── index.html                # Dashboard home
-│   ├── log_intrusion.html
-│   ├── file_integrity.html
-│   ├── file_anomaly.html
-│   ├── stego_detection.html
-│   ├── password_analyzer.html
-│   ├── log_integrity.html
-│   └── reports.html
-│
-├── static/
-│   └── css/main.css              # Full dark cybersecurity UI
-│
-├── uploads/                      # Temp uploaded files
-└── reports/                      # JSON scan reports + hash store
-    ├── all_reports.json
-    ├── integrity_baseline.json
-    └── log_hashes.json
+http://localhost:6969
+
 🛡️ Modules
 Module	What It Does	Security Concept
 Log Intrusion AI	Detects brute force, SQLi, XSS, path traversal, privilege escalation in log files	SIEM / IDS
